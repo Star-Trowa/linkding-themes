@@ -1,0 +1,432 @@
+/* Rosé Pine for linkding — AUTO (light + dark) */
+
+/* light mode */
+@media (prefers-color-scheme: light) {
+  /* Rosé Pine Dawn Light Mode - Flat List Style */
+  :root {
+    --rp-base: #faf4ed;
+    --rp-surface: #fffaf3;
+    --rp-overlay: #f2e9e1;
+    --rp-muted: #9893a5;
+    --rp-subtle: #797593;
+    --rp-text: #464261;
+    --rp-love: #b4637a;
+    --rp-rose: #d7827e;
+    --rp-foam: #56949f; /* Light Teal */
+    --rp-pine: #286983; /* Dark Teal */
+    --rp-iris: #907aa9; /* True Dawn Purple */
+  }
+
+  /* Page Base */
+  body,
+  ld-bookmark-page {
+    background-color: var(--rp-base) !important;
+    color: var(--rp-text) !important;
+  }
+
+  /* =========================================
+     GLOBAL UI: Buttons, Forms, and Navbar
+     ========================================= */
+
+  /* Navbar links */
+  .navbar .nav-link,
+  .navbar-brand {
+    color: var(--rp-text) !important;
+  }
+
+  .navbar .nav-link:hover {
+    color: var(--rp-pine) !important;
+  }
+
+  /* Global Buttons - Teal Accent */
+  .btn-primary {
+    background-color: var(--rp-pine) !important;
+    border-color: var(--rp-pine) !important;
+    color: var(--rp-surface) !important;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--rp-foam) !important;
+    border-color: var(--rp-foam) !important;
+  }
+
+  /* Inputs and Forms */
+  .form-control {
+    background-color: var(--rp-surface) !important;
+    border-color: var(--rp-overlay) !important;
+    color: var(--rp-text) !important;
+  }
+
+  .form-control:focus {
+    border-color: var(--rp-pine) !important;
+    box-shadow: 0 0 0 0.2rem rgba(40, 105, 131, 0.25) !important;
+  }
+
+  .btn.btn-link {
+    background: transparent;
+    color: var(--rp-pine);
+    --btn-icon-color: var(--btn-link-text-color);
+  }
+
+  /* =========================================
+     BOOKMARK LIST (FLAT, ORIGINAL STYLE)
+     ========================================= */
+
+  /* Bookmark Container List */
+  ld-bookmark-page ul.bookmark-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Bookmark Row - Side-by-Side Image, No Card Styling */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] {
+    display: flex !important;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+    background: transparent !important; /* Stripped card background */
+    border: none !important;
+    border-bottom: 1px solid var(--rp-overlay) !important; /* Simple list divider */
+    border-radius: 0; /* Stripped rounded corners */
+    padding: 0.25rem 0; /* Flush to left/right, spaced vertically */
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    position: relative;
+  }
+
+  /* Remove bottom border from the very last item */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id]:last-child {
+    border-bottom: none !important;
+  }
+
+  /* Content Container */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] > .content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Image preview sizing */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .preview-image {
+    flex-shrink: 0;
+  }
+
+  /* Title - True Purple (Iris) Accent */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .title a {
+    font-weight: 500;
+    color: var(--rp-iris) !important;
+    text-decoration: none;
+    font-size: 15px;
+  }
+
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .title a:hover {
+    text-decoration: underline;
+  }
+
+  /* URLs - Subtle Text */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .url-display,
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .url-display a,
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .url-path {
+    color: var(--rp-love) !important;
+    font-weight: 400;
+    font-size: 11px;
+    padding-top: 0px;
+    opacity: 1 !important;
+    text-decoration: none;
+  }
+
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .url-display a:hover {
+    text-decoration: underline;
+    color: var(--rp-iris) !important;
+  }
+
+  /* Description */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .description {
+    margin: 0.4rem 0;
+    color: var(--rp-text) !important;
+    font-size: 13px;
+  }
+
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .description.separate {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--ld-bookmark-description-max-lines, 2);
+    overflow: hidden;
+  }
+
+  /* Tags - Teal Accent */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .tags {
+    margin-top: 0.2rem;
+    margin-bottom: 0.2rem;
+  }
+
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .tags a,
+  ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .tags) a,
+  ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .tags) a:visited:hover {
+    display: inline-block !important;
+    margin-right: 0.25rem;
+    background-color: var(--rp-overlay) !important;
+    color: var(--rp-pine) !important;
+    padding: 0.1rem 0.5rem !important;
+    border-radius: 4px !important;
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none !important;
+  }
+
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .tags a:hover {
+    background-color: var(--rp-foam) !important;
+    color: var(--rp-surface) !important;
+  }
+
+  /* Action Links / Buttons - Teal Accent */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .actions,
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .extra-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+    padding-top: 0px;
+    color: var(--rp-subtle) !important;
+    font-size: 11px;
+  }
+
+  ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .actions) a,
+  ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .actions) button.btn-link {
+    font-size: 11px;
+    color: var(--rp-foam) !important;
+    text-decoration: none;
+  }
+
+  ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .actions) a:hover,
+  ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .actions) button.btn-link:hover {
+    color: var(--rp-iris) !important;
+  }
+}
+
+/* dark mode */
+@media (prefers-color-scheme: dark) {
+  /* Rosé Pine Moon Dark Mode - Flat List Style */
+  :root {
+    --rp-base: #232136;
+    --rp-surface: #2a273f;
+    --rp-overlay: #393552;
+    --rp-muted: #817c9c;
+    --rp-subtle: #908caa;
+    --rp-text: #e0def4;
+    --rp-love: #eb6f92;
+    --rp-rose: #ea9a97;
+    --rp-gold: #f6c177; /* Added for high-contrast accents */
+    --rp-foam: #9ccfd8; /* Light Teal/Blue */
+    --rp-pine: #3e8fb0; /* Dark Teal/Blue */
+    --rp-iris: #c4a7e7; /* Moon Purple */
+  }
+
+  /* Page Base */
+  body,
+  ld-bookmark-page {
+    background-color: var(--rp-base) !important;
+    color: var(--rp-text) !important;
+  }
+
+  /* =========================================
+     GLOBAL UI: Buttons, Forms, and Navbar
+     ========================================= */
+
+  /* Navbar links */
+  .navbar .nav-link,
+  .navbar-brand {
+    color: var(--rp-text) !important;
+  }
+
+  .navbar .nav-link:hover {
+    color: var(--rp-pine) !important;
+  }
+
+  /* Global Buttons - Teal Accent */
+  .btn-primary {
+    background-color: var(--rp-pine) !important;
+    border-color: var(--rp-pine) !important;
+    color: var(--rp-surface) !important;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--rp-foam) !important;
+    border-color: var(--rp-foam) !important;
+  }
+
+  /* Inputs and Forms */
+  .form-control {
+    background-color: var(--rp-surface) !important;
+    border-color: var(--rp-overlay) !important;
+    color: var(--rp-text) !important;
+  }
+
+  .form-control:focus {
+    border-color: var(--rp-pine) !important;
+    box-shadow: 0 0 0 0.2rem rgba(62, 143, 176, 0.25) !important;
+  }
+
+  .btn.btn-link {
+    background: transparent;
+    color: var(--rp-pine);
+    --btn-icon-color: var(--btn-link-text-color);
+  }
+
+  /* =========================================
+     BOOKMARK LIST (FLAT, ORIGINAL STYLE)
+     ========================================= */
+
+  /* Bookmark Container List */
+  ld-bookmark-page ul.bookmark-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Bookmark Row - Side-by-Side Image, No Card Styling */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] {
+    display: flex !important;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+    background: transparent !important; /* Stripped card background */
+    border: none !important;
+    border-bottom: 1px solid var(--rp-overlay) !important; /* Simple list divider */
+    border-radius: 0; /* Stripped rounded corners */
+    padding: 0.25rem 0; /* Flush to left/right, spaced vertically */
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    position: relative;
+  }
+
+  /* Remove bottom border from the very last item */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id]:last-child {
+    border-bottom: none !important;
+  }
+
+  /* Content Container */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] > .content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Image preview sizing */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .preview-image {
+    flex-shrink: 0;
+  }
+
+  /* Title - Iris -> Gold Accent */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .title a {
+    font-weight: 600;
+    color: var(--rp-gold) !important;
+    text-decoration: none;
+    font-size: 15px;
+  }
+
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .title a:hover {
+    text-decoration: underline;
+  }
+
+  /* URLs - Subtle Text */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .url-display,
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .url-display a,
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .url-path {
+    color: var(--rp-love) !important;
+    font-weight: 400;
+    font-size: 11px;
+    padding-top: 0px;
+    opacity: 1 !important;
+    text-decoration: none;
+  }
+
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .url-display a:hover {
+    text-decoration: underline;
+    color: var(--rp-iris) !important;
+  }
+
+  /* Description */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .description {
+    margin: 0.4rem 0;
+    color: var(--rp-text) !important;
+    font-size: 13px;
+  }
+
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .description.separate {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--ld-bookmark-description-max-lines, 2);
+    overflow: hidden;
+  }
+
+  /* Tags - Teal Accent */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .tags {
+    margin-top: 0.2rem;
+    margin-bottom: 0.2rem;
+  }
+
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .tags a,
+  ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .tags) a,
+  ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .tags) a:visited:hover {
+    display: inline-block !important;
+    margin-right: 0.25rem;
+    background-color: var(--rp-overlay) !important;
+    color: var(--rp-pine) !important;
+    padding: 0.1rem 0.5rem !important;
+    border-radius: 4px !important;
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none !important;
+  }
+
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .tags a:hover {
+    background-color: var(--rp-foam) !important;
+    color: var(--rp-surface) !important;
+  }
+
+  /* Action Links / Buttons - Teal Accent */
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .actions,
+  ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .extra-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+    padding-top: 0px;
+    color: var(--rp-subtle) !important;
+    font-size: 11px;
+  }
+
+  ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .actions) a,
+  ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .actions) button.btn-link {
+    font-size: 11px;
+    color: var(--rp-foam) !important;
+    text-decoration: none;
+  }
+
+  ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .actions) a:hover,
+  ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .actions) button.btn-link:hover {
+    color: var(--rp-iris) !important;
+  }
+}
