@@ -7,20 +7,19 @@
 
 
 
-_Custom CSS themes for [linkding](https://github.com/sissbruecker/linkding), the self-hosted bookmark manager._
+Custom CSS themes for [linkding](https://github.com/sissbruecker/linkding), the self-hosted bookmark manager.
 
-A collection of custom themes made because your bookmarks deserve to be personalized. And pretty. Minimal, pastel, warm, cool; handcrafted and tested.
+A collection of custom themes made because the defaults weren't quite right. Minimal, pastel, warm, cool; handcrafted and tested.
 
 ---
 
 ## Themes
 
-| Theme                 | Variants                                                                                                                              | Light Preview                                                        | Dark Preview                                                                | Style                                                             |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| **Rosé Pine**         | [Auto](themes/linkding-rose-pine-auto.css) · [Light](themes/linkding-rose-pine-dawn.css) · [Dark](themes/linkding-rose-pine-moon.css) | <img width="400" src="previews/linkding-rose-pine-dawn.png">         | <img width="400" src="previews/linkding-rose-pine-moon.png">                | Warm, muted pastel palette. Flat list styling with minimal cards. |
-| **After Colony Zero** | [Dark](themes/linkding-after-colony-zero-dark.css) · [Dark Simple](themes/linkding-after-colony-zero-simple-dark.css)                 | <img width="400" src="previews/linkding-after-colony-zero-dark.png"> | <img width="400" src="previews/linkding-after-colony-zero-simple-dark.png"> | Warm, muted pastel palette.                                       |
-First - flat list styling with minimal cards.
-Second - Flat list styling with no cards. |
+
+| Theme                 | Variants                                                                                                                              | Light Preview                                                        | Dark Preview                                                                | Style                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **Rosé Pine**         | [Auto](themes/linkding-rose-pine-auto.css) · [Light](themes/linkding-rose-pine-dawn.css) · [Dark](themes/linkding-rose-pine-moon.css) | <img width="400" src="previews/linkding-rose-pine-dawn.png">         | <img width="400" src="previews/linkding-rose-pine-moon.png">                | Warm, muted pastel palette. Flat list styling with minimal cards.                                                   |
+| **After Colony Zero** | [Dark](themes/linkding-after-colony-zero-dark.css) · [Dark Simple](themes/linkding-after-colony-zero-simple-dark.css)                 | <img width="400" src="previews/linkding-after-colony-zero-dark.png"> | <img width="400" src="previews/linkding-after-colony-zero-simple-dark.png"> | Warm, muted pastel palette. First - flat list styling with minimal cards. Second - Flat list styling with no cards. |
 
 
 _More themes coming soon._
