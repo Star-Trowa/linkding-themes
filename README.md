@@ -1,16 +1,27 @@
 # linkding-themes
 
-Custom CSS themes for [linkding](https://github.com/sissbruecker/linkding), the self-hosted bookmark manager.
+[![GitHub Repo stars](https://img.shields.io/github/stars/Star-Trowa/linkding-themes?style=social&label=Star%20this%20repo)](https://github.com/Star-Trowa/linkding-themes/stargazers)
+[![GitHub Sponsors](https://img.shields.io/github/sponsors/Star-Trowa?style=social)](https://github.com/sponsors/Star-Trowa)
 
-A collection of custom themes made because the defaults weren't quite right. Minimal, pastel, warm, cool — handcrafted and tested.
+
+
+
+
+_Custom CSS themes for [linkding](https://github.com/sissbruecker/linkding), the self-hosted bookmark manager._
+
+A collection of custom themes made because your bookmarks deserve to be personalized. And pretty. Minimal, pastel, warm, cool; handcrafted and tested.
 
 ---
 
 ## Themes
 
-| Theme                              | Variants            | Preview                                                                                                                    | Style                                                                                                       |
-| ---------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| **[Rosé Pine](themes/rose-pine/)** | Auto · Light · Dark | <img width="200" src="previews/linkding-rose-pine-dawn.png">  <img width="200" src="previews/linkding-rose-pine-moon.png"> | Warm, muted pastel palette — Dawn for light mode, Moon for dark mode. Flat list styling with minimal cards. |
+| Theme                 | Variants                                                                                                                              | Light Preview                                                        | Dark Preview                                                                | Style                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| **Rosé Pine**         | [Auto](themes/linkding-rose-pine-auto.css) · [Light](themes/linkding-rose-pine-dawn.css) · [Dark](themes/linkding-rose-pine-moon.css) | <img width="400" src="previews/linkding-rose-pine-dawn.png">         | <img width="400" src="previews/linkding-rose-pine-moon.png">                | Warm, muted pastel palette. Flat list styling with minimal cards. |
+| **After Colony Zero** | [Dark](themes/linkding-after-colony-zero-dark.css) · [Dark Simple](themes/linkding-after-colony-zero-simple-dark.css)                 | <img width="400" src="previews/linkding-after-colony-zero-dark.png"> | <img width="400" src="previews/linkding-after-colony-zero-simple-dark.png"> | Warm, muted pastel palette.                                       |
+First - flat list styling with minimal cards.
+Second - Flat list styling with no cards. |
+
 
 _More themes coming soon._
 
@@ -29,6 +40,14 @@ _More themes coming soon._
 > Note: *-light.css and *-dark.css are placeholders and can be name of the theme, for example rose-pine-dawn is light variant, and rose-pine-moon is dark variant in this case
 
 > ⚠️ The variant and linkding's Theme setting must match, otherwise the built-in stylesheet and custom CSS will conflict!
+
+---
+
+## Compatibility
+
+Tested with linkding **v1.46**.
+Selectors depend on linkding's markup; if a linkding update changes the DOM,
+open an issue.
 
 ---
 
@@ -56,7 +75,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 - [linkding](https://github.com/sissbruecker/linkding) by Sascha Ißbrücker — the bookmark manager these are built for
 - Rosé Pine palette from [rosepinetheme.com](https://rosepinetheme.com/palette)
 
-**Check out my other [projects](https://github.com/Star-Trowa) if you're interested.**
+*Check out my other [projects](https://github.com/Star-Trowa) if you're interested.*
 
 ---
 
@@ -67,9 +86,11 @@ If my themes made your bookmark manager a little nicer, consider supporting my w
 - **GitHub Sponsors:** [Sponsor @Star-Trowa](https://github.com/sponsors/Star-Trowa)
 - **Ko-fi:** [ko-fi.com/Star_Trowa](https://ko-fi.com/star_trowa)
 - <details>
-    <summary><b>Click to show UPI QR Code (India)</b></summary>
+    <summary><b>Click to show UPI QR Code</b></summary>
     <img src="https://github.com/user-attachments/assets/5a7461be-9bb1-401a-8877-98e148ddd80d" width="250" alt="Star_Trowa UPI QR Code">
   </details>
+
+> _If these themes made your setup a little nicer, please consider leaving a ⭐ on the repo! It helps other self-hosters find the project and keeps me motivated to make more._
 
 ### Requests
 

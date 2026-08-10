@@ -1,0 +1,382 @@
+/* ==========================================================
+   After Colony Zero for linkding — DARK ONLY
+   Ported from the HeliBoard "After Colony Zero" keyboard theme
+   Pair with linkding Theme setting: Dark
+   + Details Modal patch, tag cloud, pagination, search bar
+   ========================================================== */
+
+:root {
+  --rp-base: #000000;   /* OLED black (keyboard bg) */
+  --rp-surface: #0b0d10; /* near-black (inputs / on-accent text) */
+  --rp-overlay: #1d2026; /* key-gap grey (borders / tag chips) */
+  --rp-muted: #8f939c;   /* toolbar icon grey */
+  --rp-subtle: #b7bcc6;  /* light grey (actions row) */
+  --rp-text: #f4f6f8;    /* key white */
+  --rp-love: #c586c0;    /* sharp mauve-pink -> URLs / tag hover */
+  --rp-rose: #e29ad0;    /* soft pink -> tag cloud */
+  --rp-gold: #2ad8f0;    /* cyan -> titles */
+  --rp-foam: #7ee9fa;    /* light cyan -> hovers / actions */
+  --rp-pine: #2ad8f0;    /* cyan -> primary buttons / tag text */
+  --rp-iris: #b07cc6;    /* purple enter key -> hover accents */
+}
+
+/* Page Base */
+body,
+ld-bookmark-page {
+  background-color: var(--rp-base) !important;
+  color: var(--rp-text) !important;
+}
+
+/* =========================================
+   GLOBAL UI: Buttons, Forms, and Navbar
+   ========================================= */
+
+/* Navbar links */
+.navbar .nav-link,
+.navbar-brand {
+  color: var(--rp-text) !important;
+}
+
+.navbar .nav-link:hover {
+  color: var(--rp-pine) !important;
+}
+
+/* Base buttons (search icon buttons, Edit, Upload, etc.) */
+.btn {
+  background-color: var(--rp-surface) !important;
+  border-color: var(--rp-overlay) !important;
+  color: var(--rp-text) !important;
+}
+
+.btn:hover {
+  background-color: var(--rp-overlay) !important;
+  color: var(--rp-foam) !important;
+}
+
+/* Global Buttons - Cyan Accent */
+.btn-primary {
+  background-color: var(--rp-pine) !important;
+  border-color: var(--rp-pine) !important;
+  color: var(--rp-surface) !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--rp-foam) !important;
+  border-color: var(--rp-foam) !important;
+}
+
+/* Inputs, Search bar and Forms */
+.form-control,
+input[type="text"],
+input[type="search"],
+input[type="url"],
+input[type="password"],
+textarea,
+select {
+  background-color: var(--rp-surface) !important;
+  border-color: var(--rp-overlay) !important;
+  color: var(--rp-text) !important;
+}
+
+.form-control:focus,
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="url"]:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--rp-pine) !important;
+  box-shadow: 0 0 0 0.2rem rgba(42, 216, 240, 0.25) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--rp-muted) !important;
+  opacity: 1 !important;
+}
+
+.btn.btn-link {
+  background: transparent;
+  color: var(--rp-pine);
+  --btn-icon-color: var(--btn-link-text-color);
+}
+
+/* =========================================
+   BOOKMARK LIST (FLAT, ORIGINAL STYLE)
+   ========================================= */
+
+/* Bookmark Container List */
+ld-bookmark-page ul.bookmark-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bookmark Row - Side-by-Side Image, No Card Styling */
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] {
+  display: flex !important;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1rem;
+  background: transparent !important; /* Stripped card background */
+  border: none !important;
+  border-bottom: 1px solid var(--rp-overlay) !important; /* Simple list divider */
+  border-radius: 0; /* Stripped rounded corners */
+  padding: 0.25rem 0; /* Flush to left/right, spaced vertically */
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  position: relative;
+}
+
+/* Remove bottom border from the very last item */
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id]:last-child {
+  border-bottom: none !important;
+}
+
+/* Content Container */
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] > .content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Image preview sizing */
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .preview-image {
+  flex-shrink: 0;
+}
+
+/* Title - Cyan Accent (like suggestion words) */
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .title a {
+  font-weight: 500;
+  color: var(--rp-gold) !important;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .title a:hover {
+  text-decoration: underline;
+}
+
+/* URLs - Sharp Mauve-Pink Accent (like number hints) */
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .url-display,
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .url-display a,
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .url-path {
+  color: var(--rp-love) !important;
+  font-weight: 400;
+  font-size: 11px;
+  padding-top: 0px;
+  opacity: 1 !important;
+  text-decoration: none;
+}
+
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .url-display a:hover {
+  text-decoration: underline;
+  color: var(--rp-iris) !important;
+}
+
+/* Description */
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .description {
+  margin: 0.4rem 0;
+  color: var(--rp-text) !important;
+  font-size: 13px;
+}
+
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .description.separate {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--ld-bookmark-description-max-lines, 2);
+  overflow: hidden;
+}
+
+/* Tags - Cyan on dark chip */
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .tags {
+  margin-top: 0.2rem;
+  margin-bottom: 0.2rem;
+}
+
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .tags a,
+ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .tags) a,
+ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .tags) a:visited:hover {
+  display: inline-block !important;
+  margin-right: 0.25rem;
+  background-color: var(--rp-overlay) !important;
+  color: var(--rp-pine) !important;
+  padding: 0.1rem 0.5rem !important;
+  border-radius: 4px !important;
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: none !important;
+}
+
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .tags a:hover {
+  background-color: var(--rp-foam) !important;
+  color: var(--rp-surface) !important;
+}
+
+/* Action Links / Buttons - light grey row, cyan on hover */
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .actions,
+ld-bookmark-page ul.bookmark-list > li[data-bookmark-id] .extra-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.75rem;
+  padding-top: 0px;
+  color: var(--rp-subtle) !important;
+  font-size: 11px;
+}
+
+ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .actions) a,
+ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .actions) button.btn-link {
+  font-size: 11px;
+  color: var(--rp-subtle) !important;
+  text-decoration: none;
+}
+
+ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .actions) a:hover,
+ld-bookmark-page :is(ul.bookmark-list > li[data-bookmark-id] .actions) button.btn-link:hover {
+  color: var(--rp-foam) !important;
+}
+
+/* =========================================
+   TAG CLOUD SIDEBAR - soft pink
+   ========================================= */
+
+.tag-cloud a,
+.tag-cloud a * {
+  color: var(--rp-rose) !important;
+}
+
+.tag-cloud a:hover,
+.tag-cloud a:hover * {
+  color: var(--rp-love) !important;
+}
+
+/* =========================================
+   PAGINATION - cyan
+   ========================================= */
+
+.pagination a,
+.pagination button,
+.pagination .page-link {
+  background: transparent !important;
+  border-color: var(--rp-overlay) !important;
+  color: var(--rp-pine) !important;
+}
+
+.pagination a:hover,
+.pagination button:hover,
+.pagination .page-link:hover {
+  color: var(--rp-foam) !important;
+}
+
+.pagination .active a,
+.pagination .active button,
+.pagination .page-link.active,
+.pagination [aria-current="page"] {
+  background-color: var(--rp-pine) !important;
+  border-color: var(--rp-pine) !important;
+  color: var(--rp-surface) !important;
+}
+
+/* =========================================
+   DETAILS MODAL PATCH
+   ========================================= */
+
+/* Backdrop */
+.modal-overlay {
+  background-color: rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Dialog box */
+.modal,
+ld-details-modal {
+  background: transparent !important;
+}
+
+.modal-container {
+  background-color: var(--rp-surface) !important;
+  border: 1px solid var(--rp-overlay) !important;
+  color: var(--rp-text) !important;
+}
+
+.modal-header,
+.modal-body {
+  background-color: var(--rp-surface) !important;
+  color: var(--rp-text) !important;
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--rp-overlay) !important;
+}
+
+/* Bookmark title */
+.modal-container h1,
+.modal-container h2 {
+  color: var(--rp-text) !important;
+}
+
+/* Section headings: Status / Files / Tags / Date added */
+.modal-container h3,
+.modal-container h4 {
+  color: var(--rp-iris) !important;
+}
+
+/* Plain text + labels (Archived / Unread etc.) */
+.modal-container p,
+.modal-container label,
+.form-checkbox {
+  color: var(--rp-text) !important;
+}
+
+/* Links (URL, Internet Archive, weblinks) */
+.modal-body a,
+.weblinks a {
+  color: var(--rp-pine) !important;
+  text-decoration: none;
+}
+
+.modal-body a:hover,
+.weblinks a:hover {
+  color: var(--rp-foam) !important;
+  text-decoration: underline;
+}
+
+/* Buttons: Edit / Upload file / close X */
+.modal-container .btn {
+  background-color: transparent !important;
+  border-color: var(--rp-overlay) !important;
+  color: var(--rp-text) !important;
+}
+
+.modal-container .btn:hover {
+  background-color: var(--rp-overlay) !important;
+  color: var(--rp-foam) !important;
+}
+
+/* Keep Delete looking dangerous */
+.modal-container .btn-error,
+.modal-container .btn.btn-danger {
+  color: #e5484d !important;
+  border-color: #e5484d !important;
+}
+
+.modal-container .btn-error:hover,
+.modal-container .btn.btn-danger:hover {
+  background-color: #e5484d !important;
+  color: #ffffff !important;
+}
+
+/* Checkboxes */
+.modal-container input[type="checkbox"],
+.modal-container input[type="radio"] {
+  accent-color: var(--rp-pine);
+}
